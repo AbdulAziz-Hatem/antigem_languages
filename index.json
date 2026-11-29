@@ -3,8 +3,8 @@
   "format_version": 1,
   "repository": "Santoshkurmi/antigem_languages",
   "english": {
-    "texts": 8312,
-    "sha256": "d0f0a42a57f7cd343dcb269d565a09a6f587747dff438f3966c698f560fca77e"
+    "texts": 8683,
+    "sha256": "e37851d66fd013f454b6e63bf01fdcbd2879cb702a88d8290dffd54a62b126bf"
   },
   "languages": [
     {
@@ -26,7 +26,7 @@
       "app_version": "2.0.5-beta.11",
       "translated": 8312,
       "outdated": 0,
-      "total": 8312,
+      "total": 8683,
       "path": "languages/ar/ar.json",
       "commit": "e825c33006159e5768bdd1e42e2d0d875cf4cc5e",
       "updated": "2026-11-28",
@@ -49,15 +49,15 @@
         }
       ],
       "based_on": "",
-      "app_version": "2.0.5-beta.11",
-      "translated": 8312,
+      "app_version": "2.0.6-beta.1",
+      "translated": 8683,
       "outdated": 0,
-      "total": 8312,
+      "total": 8683,
       "path": "languages/zh-Hans/zh-hans.json",
-      "commit": "41781f848f12ee2ca5d4eb6699cfb322fd221cfb",
-      "updated": "2026-11-28",
-      "size": 1193344,
-      "sha256": "9034ee6b1f14bc1979b4c1f8089f75b50981d2fbc433e55d78bf8523d2a75a29"
+      "commit": "67a8ae23be37da88d3657077d513677848b12d88",
+      "updated": "2026-11-29",
+      "size": 1229646,
+      "sha256": "412e979e489b2d9b82b30e37000ce842c94a1bf3bfc8f28939745a456a549130"
     },
     {
       "id": "en-pirate-test",
@@ -78,7 +78,7 @@
       "app_version": "2.0.5-beta.5",
       "translated": 4829,
       "outdated": 1,
-      "total": 8312,
+      "total": 8683,
       "path": "languages/en/en-pirate-test.json",
       "commit": "b35bc4eb6ed2e856024fb33e9dffe6b8b3977f5e",
       "updated": "2026-11-27",
@@ -104,7 +104,7 @@
       "app_version": "2.0.5-beta.5",
       "translated": 7241,
       "outdated": 0,
-      "total": 8312,
+      "total": 8683,
       "path": "languages/ru/ru.json",
       "commit": "5e2d2e0798558d140fdc135e7542b1b284f10de3",
       "updated": "2026-11-25",
@@ -130,7 +130,7 @@
       "app_version": "2.0.5-beta.5",
       "translated": 7547,
       "outdated": 0,
-      "total": 8312,
+      "total": 8683,
       "path": "languages/tr/turkish.json",
       "commit": "82d3bf6d308f74a12be65716a96089a02a3c9a60",
       "updated": "2026-11-25",
@@ -158,7 +158,7 @@
       "app_version": "2.0.5-beta.7",
       "translated": 7573,
       "outdated": 0,
-      "total": 8312,
+      "total": 8683,
       "path": "languages/vi/vi.json",
       "commit": "b657435375b84917f06ab79e3cae08d5564c6970",
       "updated": "2026-11-27",
