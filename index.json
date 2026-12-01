@@ -236,15 +236,15 @@
         }
       ],
       "based_on": "",
-      "app_version": "2.0.6-beta.3",
-      "translated": 9160,
+      "app_version": "2.0.6",
+      "translated": 9383,
       "outdated": 0,
       "total": 9383,
       "path": "languages/vi/vi.json",
-      "commit": "3af130b5a37547354593a11b314056f1537de8a2",
+      "commit": "6abcbf81ab6a887b99263ffeb7a2ada5a4e6364e",
       "updated": "2026-12-01",
-      "size": 1425459,
-      "sha256": "1c25ce331dc1c3b1d4ce6b27cb6a5901d2943b221f4f6e0f3975b3d171ec7bb9"
+      "size": 1460678,
+      "sha256": "d76bb5cb8dad0bb0119f8fb91b06cfcbffd4970b591c80d32a9cd89a326b53b8"
     }
   ]
 }

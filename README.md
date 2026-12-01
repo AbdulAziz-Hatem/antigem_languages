@@ -29,7 +29,7 @@ tap the language to show the app in it.
 | Russian | Русский | 76% | [kuprizzz](https://github.com/Selyrith) | [ru](languages/ru/ru.json) |
 | Spanish | Español | 97% | [Haggy Tlahuisca](https://github.com/HaggiTlahuisca) | [es](languages/es/es.json) |
 | Turkish | Türkçe | 79% | [muazzezwq](https://github.com/muazzezwq) | [turkish](languages/tr/turkish.json) |
-| Vietnamese | Tiếng Việt | 97% | AntiGem AI, [anhthao121](https://github.com/anhthao121), [huyzxr](https://github.com/huyzxr) | [vi](languages/vi/vi.json) |
+| Vietnamese | Tiếng Việt | 100% | AntiGem AI, [anhthao121](https://github.com/anhthao121), [huyzxr](https://github.com/huyzxr) | [vi](languages/vi/vi.json) |
 <!-- languages:end -->
 
 The table and [`index.json`](index.json) are rebuilt automatically after every change.
