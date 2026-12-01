@@ -3,8 +3,8 @@
   "format_version": 1,
   "repository": "Santoshkurmi/antigem_languages",
   "english": {
-    "texts": 9185,
-    "sha256": "6a490f03e42b5d0c76b2a88e897112b06e0cbcc9bab93ecc6c8c784fa7328e92"
+    "texts": 9274,
+    "sha256": "068ed880d87daf754ee155f5869f781fa857af31798a0c02102298b06ac9e698"
   },
   "languages": [
     {
@@ -26,7 +26,7 @@
       "app_version": "2.0.6-beta.2",
       "translated": 9043,
       "outdated": 1,
-      "total": 9185,
+      "total": 9274,
       "path": "languages/ar/ar.json",
       "commit": "f756e968f0b75bee0f987738c186bb9304841b87",
       "updated": "2026-11-29",
@@ -52,7 +52,7 @@
       "app_version": "2.0.6-beta.2",
       "translated": 9043,
       "outdated": 1,
-      "total": 9185,
+      "total": 9274,
       "path": "languages/zh-Hans/zh-hans.json",
       "commit": "e9311a1730c960a2dfd88e88cde3b5cab739899d",
       "updated": "2026-11-30",
@@ -78,7 +78,7 @@
       "app_version": "2.0.5-beta.5",
       "translated": 4808,
       "outdated": 2,
-      "total": 9185,
+      "total": 9274,
       "path": "languages/en/en-pirate-test.json",
       "commit": "b35bc4eb6ed2e856024fb33e9dffe6b8b3977f5e",
       "updated": "2026-11-27",
@@ -104,12 +104,38 @@
       "app_version": "2.0.5-beta.5",
       "translated": 7220,
       "outdated": 1,
-      "total": 9185,
+      "total": 9274,
       "path": "languages/ru/ru.json",
       "commit": "5e2d2e0798558d140fdc135e7542b1b284f10de3",
       "updated": "2026-11-25",
       "size": 1273980,
       "sha256": "7b0c8867ff03519d1a2b5272ff29c4a283d05dfcca573c2a1d30a3e8371825ff"
+    },
+    {
+      "id": "es",
+      "code": "es",
+      "name": "Spanish",
+      "native_name": "Español",
+      "variant": "",
+      "rtl": false,
+      "description": "Traducción completa al español para AntiGem, cubre la totalidad de los textos. Traducido con IA, revisado por un humano",
+      "authors": [
+        {
+          "name": "Haggy Tlahuisca",
+          "github": "HaggiTlahuisca",
+          "role": "Revisor"
+        }
+      ],
+      "based_on": "",
+      "app_version": "2.0.6-beta.3",
+      "translated": 9185,
+      "outdated": 0,
+      "total": 9274,
+      "path": "languages/es/es.json",
+      "commit": "5c6d3174974e63e06d74e2b8cef28e156b86d1bc",
+      "updated": "2026-12-01",
+      "size": 840287,
+      "sha256": "64d1eb96cdbb48b4eec746e9d27ec051a1fb84aae8a81f64cf73e0446dea1ab5"
     },
     {
       "id": "turkish",
@@ -130,7 +156,7 @@
       "app_version": "2.0.5-beta.5",
       "translated": 7526,
       "outdated": 1,
-      "total": 9185,
+      "total": 9274,
       "path": "languages/tr/turkish.json",
       "commit": "82d3bf6d308f74a12be65716a96089a02a3c9a60",
       "updated": "2026-11-25",
@@ -158,7 +184,7 @@
       "app_version": "2.0.5-beta.7",
       "translated": 7552,
       "outdated": 0,
-      "total": 9185,
+      "total": 9274,
       "path": "languages/vi/vi.json",
       "commit": "b657435375b84917f06ab79e3cae08d5564c6970",
       "updated": "2026-11-27",

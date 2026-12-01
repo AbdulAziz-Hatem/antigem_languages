@@ -21,12 +21,13 @@ tap the language to show the app in it.
 <!-- languages:start -->
 | Language | | Translated | By | File |
 |---|---|---|---|---|
-| Arabic | العربية | 98% | [AbdulAziz-Hatem](https://github.com/AbdulAziz-Hatem) | [ar](languages/ar/ar.json) |
-| Chinese (Simplified) | 简体中文 | 98% | [Zmin](https://github.com/Zmin2003) | [zh-hans](languages/zh-Hans/zh-hans.json) |
-| Pirate English (TEST) · Test only, not for use | Pirate Speak | 52% | [AntiGem](https://github.com/Santoshkurmi) | [en-pirate-test](languages/en/en-pirate-test.json) |
-| Russian | Русский | 78% | [kuprizzz](https://github.com/Selyrith) | [ru](languages/ru/ru.json) |
+| Arabic | العربية | 97% | [AbdulAziz-Hatem](https://github.com/AbdulAziz-Hatem) | [ar](languages/ar/ar.json) |
+| Chinese (Simplified) | 简体中文 | 97% | [Zmin](https://github.com/Zmin2003) | [zh-hans](languages/zh-Hans/zh-hans.json) |
+| Pirate English (TEST) · Test only, not for use | Pirate Speak | 51% | [AntiGem](https://github.com/Santoshkurmi) | [en-pirate-test](languages/en/en-pirate-test.json) |
+| Russian | Русский | 77% | [kuprizzz](https://github.com/Selyrith) | [ru](languages/ru/ru.json) |
+| Spanish | Español | 99% | [Haggy Tlahuisca](https://github.com/HaggiTlahuisca) | [es](languages/es/es.json) |
 | Turkish | Türkçe | 81% | [muazzezwq](https://github.com/muazzezwq) | [turkish](languages/tr/turkish.json) |
-| Vietnamese | Tiếng Việt | 82% | AntiGem AI, [anhthao121](https://github.com/anhthao121) | [vi](languages/vi/vi.json) |
+| Vietnamese | Tiếng Việt | 81% | AntiGem AI, [anhthao121](https://github.com/anhthao121) | [vi](languages/vi/vi.json) |
 <!-- languages:end -->
 
 The table and [`index.json`](index.json) are rebuilt automatically after every change.
