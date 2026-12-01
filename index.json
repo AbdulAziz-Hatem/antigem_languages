@@ -134,8 +134,8 @@
       "path": "languages/es/es.json",
       "commit": "5c6d3174974e63e06d74e2b8cef28e156b86d1bc",
       "updated": "2026-12-01",
-      "size": 840287,
-      "sha256": "64d1eb96cdbb48b4eec746e9d27ec051a1fb84aae8a81f64cf73e0446dea1ab5"
+      "size": 1350182,
+      "sha256": "23f38e57ad455d7e867e892cc38df51fe3cc5054cd4a888f9df2ce65c2687488"
     },
     {
       "id": "turkish",
@@ -183,13 +183,13 @@
       "based_on": "",
       "app_version": "2.0.5-beta.7",
       "translated": 7552,
-      "outdated": 0,
+      "outdated": 1,
       "total": 9274,
       "path": "languages/vi/vi.json",
       "commit": "b657435375b84917f06ab79e3cae08d5564c6970",
       "updated": "2026-11-27",
-      "size": 757812,
-      "sha256": "ab29a0b390c07a8b092b7b8dee47ead2e6d3a60266c3bc1b3092c6f2ecd827b5"
+      "size": 1192259,
+      "sha256": "87fc2007e1ab9015d8dc9aa189d74ec7868cb06d2b14c7fc08e795bfff6302ed"
     }
   ]
 }

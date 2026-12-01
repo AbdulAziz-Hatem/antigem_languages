@@ -242,10 +242,23 @@ def check_pack(path, english, rep):
     if not isinstance(strings, dict):
         rep.error('"strings" (key → translated text) is required')
         strings = {}
-    sources = o.get('sources', {})
-    if not isinstance(sources, dict):
+    sources = o.get('sources')
+    if sources is None:
+        rep.error('"sources" (key → hash of the English each text was translated from) is required: '
+                  'export the pack from the app, which writes it')
+        sources = {}
+    elif not isinstance(sources, dict):
         rep.error('"sources" must be an object (key → hash of the English it was translated from)')
         sources = {}
+    else:
+        no_source = [k for k in strings if k not in sources]
+        if no_source:
+            rep.error('%d texts have no hash in "sources" (every text needs the hash of the English it was '
+                      'translated from; the app writes it), e.g. %s' % (len(no_source), ', '.join(no_source[:5])))
+        bad_hash = [k for k, h in sources.items() if not (isinstance(h, str) and re.fullmatch(r'[0-9a-f]{1,8}', h))]
+        if bad_hash:
+            rep.error('%d "sources" hashes are not a hash the app writes (1 to 8 hex digits), e.g. %s'
+                      % (len(bad_hash), ', '.join(bad_hash[:5])))
 
     translated = outdated = 0
     unknown = []

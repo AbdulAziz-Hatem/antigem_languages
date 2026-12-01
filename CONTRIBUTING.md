@@ -85,7 +85,7 @@ pack is usually better than starting a second one. Start a new pack when you wan
 | `based_on` | Optional: the id of the pack this one started from. The app fills it in when you duplicate a downloaded language. |
 | `app_version` | The app version the texts were translated for. The app fills it in. |
 | `strings` | `key → text`. Keys you leave out show in English. |
-| `sources` | `key → hash` of the English each text was translated from. The app writes it; keep it as it is. It's how outdated texts are found when the English changes. |
+| `sources` | Required: `key → hash` of the English each text was translated from, one for every text in `strings`. The app writes it; keep it as it is. It's how outdated texts are found when the English changes. A pack without it fails the check. |
 
 Your editor can check the file as you type: [`schema/antigem-language.schema.json`](schema/antigem-language.schema.json).
 

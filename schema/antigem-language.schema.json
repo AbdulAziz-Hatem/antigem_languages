@@ -4,7 +4,7 @@
   "title": "AntiGem language pack",
   "description": "A translation of the AntiGem app. See CONTRIBUTING.md.",
   "type": "object",
-  "required": ["format", "code", "name", "authors", "strings"],
+  "required": ["format", "code", "name", "authors", "strings", "sources"],
   "properties": {
     "$schema": { "type": "string" },
     "format": { "const": "antigem-language" },
