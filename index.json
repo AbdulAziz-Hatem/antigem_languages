@@ -178,18 +178,23 @@
         {
           "name": "anhthao121",
           "github": "anhthao121"
+        },
+        {
+          "name": "huyzxr",
+          "github": "huyzxr",
+          "role": "Translation"
         }
       ],
       "based_on": "",
-      "app_version": "2.0.5-beta.7",
-      "translated": 7552,
+      "app_version": "2.0.6-beta.3",
+      "translated": 9185,
       "outdated": 1,
       "total": 9274,
       "path": "languages/vi/vi.json",
-      "commit": "5a07b33095a77d1767a88365d85db17e84740c11",
+      "commit": "79794b3fd43b74bd27ce54460456ac5430ba426a",
       "updated": "2026-12-01",
-      "size": 1192259,
-      "sha256": "87fc2007e1ab9015d8dc9aa189d74ec7868cb06d2b14c7fc08e795bfff6302ed"
+      "size": 1430162,
+      "sha256": "d7d016e8948d1c8b068ea3cb6dcde5f9d13d4b24ced21926fb965f989bf895aa"
     }
   ]
 }
