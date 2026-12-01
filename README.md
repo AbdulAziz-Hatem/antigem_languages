@@ -227,7 +227,8 @@ tools/build_index.py           checks every pack and writes index.json and the t
 - **Updates:** when a pack changes, its SHA-256 in `index.json` changes and the app offers the update. Each download
   is checked against that SHA-256 before it's saved.
 - **Outdated texts:** a pack's `sources` map records which English each text was translated from. When the English
-  text changes in a newer app version, the app and the index mark that text as outdated.
+  text changes in a newer app version, the app and the index mark that text as outdated. It's required: a text
+  without its hash in `sources` fails the check.
 
 ## For maintainers
 
