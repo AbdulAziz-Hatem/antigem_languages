@@ -23,6 +23,8 @@ tap the language to show the app in it.
 |---|---|---|---|---|
 | Arabic | العربية | 97% | [AbdulAziz-Hatem](https://github.com/AbdulAziz-Hatem) | [ar](languages/ar/ar.json) |
 | Chinese (Simplified) | 简体中文 | 97% | [Zmin](https://github.com/Zmin2003) | [zh-hans](languages/zh-Hans/zh-hans.json) |
+| Hindi | हिन्दी | 99% | AntiGem AI | [hi](languages/hi/hi.json) |
+| Nepali | नेपाली | 99% | AntiGem AI | [ne](languages/ne/ne.json) |
 | Pirate English (TEST) · Test only, not for use | Pirate Speak | 51% | [AntiGem](https://github.com/Santoshkurmi) | [en-pirate-test](languages/en/en-pirate-test.json) |
 | Russian | Русский | 77% | [kuprizzz](https://github.com/Selyrith) | [ru](languages/ru/ru.json) |
 | Spanish | Español | 99% | [Haggy Tlahuisca](https://github.com/HaggiTlahuisca) | [es](languages/es/es.json) |
