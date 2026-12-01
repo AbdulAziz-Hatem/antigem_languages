@@ -5,6 +5,9 @@ Checks every language pack and writes index.json (the list the AntiGem app reads
     python3 tools/build_index.py            check all packs, then write index.json and README.md
     python3 tools/build_index.py --check    only check (exit code 1 when a pack has errors); used on pull requests
     python3 tools/build_index.py --check languages/ne/ne.json   check one file
+    python3 tools/build_index.py --add-sources languages/ne/ne.json
+        for a pack translated by hand from en.json: give every text without a hash in "sources" the hash of
+        today's English (the app writes these itself), then check the file
 
 A pack is languages/<code>/<id>.json. Errors stop it from being published; warnings are only shown.
 Run it from anywhere: paths are relative to the repository root. Needs Python 3.8+, nothing else.
@@ -391,9 +394,51 @@ def write_if_changed(path, text):
     return False
 
 
+def add_sources(path, english):
+    """For a pack made by hand: gives every text without a hash in "sources" the hash of today's English (en.json
+    here), the English it was translated from. Hashes already there stay. Returns how many were added."""
+    with open(path, encoding='utf-8-sig') as f:
+        pack = json.load(f, object_pairs_hook=OrderedDict)
+    strings = pack.get('strings')
+    if not isinstance(strings, dict):
+        print('%s: no "strings", nothing to do' % os.path.relpath(path, ROOT))
+        return 0
+    sources = pack.get('sources') if isinstance(pack.get('sources'), dict) else OrderedDict()
+    added, unknown = 0, []
+    for key in strings:
+        if key in sources:
+            continue
+        if key not in english:
+            unknown.append(key)
+            continue
+        sources[key] = text_hash(english[key])
+        added += 1
+    # the texts' order, then any hash for a key that isn't a text (harmless, kept)
+    pack['sources'] = OrderedDict([(k, sources[k]) for k in strings if k in sources] +
+                                  [(k, v) for k, v in sources.items() if k not in strings])
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(json.dumps(pack, ensure_ascii=False, indent=2) + '\n')
+    print('%s: added %d hashes to "sources"' % (os.path.relpath(path, ROOT), added))
+    if unknown:
+        print('  %d texts are not in today\'s English, so they got no hash: delete them, e.g. %s'
+              % (len(unknown), ', '.join(unknown[:5])))
+    return added
+
+
 def main(argv):
-    check_only = '--check' in argv
+    check_only = '--check' in argv or '--add-sources' in argv
     files = [os.path.abspath(a) for a in argv if not a.startswith('--')] or pack_files()
+    if '--add-sources' in argv:
+        # only for files named on the command line: it marks their texts as translated from today's English
+        named = [os.path.abspath(a) for a in argv if not a.startswith('--')]
+        if not named:
+            print('--add-sources needs the pack file(s), like: '
+                  'python3 tools/build_index.py --add-sources languages/ne/ne.json')
+            return 2
+        english = load_english()
+        for path in named:
+            add_sources(path, english)
+        print()
     # packs already in the history first: when two clash (same id, or same language and variant), the new one is wrong
     files.sort(key=lambda f: (git('log', '-1', '--format=%H', '--', os.path.relpath(f, ROOT)) == '', f))
     english = load_english()

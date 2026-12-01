@@ -27,7 +27,9 @@ pack is usually better than starting a second one. Start a new pack when you wan
 
 1. Turn on the **Language** MCP server for your agent (the agent's MCP settings → Language).
 2. Settings → Language → **Translate with AI → Copy a prompt**, and paste it into a chat. The agent creates the
-   language and translates it batch by batch while you watch the app change.
+   language and translates it batch by batch while you watch the app change. It must save the texts with
+   `language_update` (the Language server tells it to): that's what writes [`sources`](README.md#sources). A file the agent writes
+   itself, or brings in with `language_import`, has no `sources` and fails the check.
 3. **Read the result.** Machine translations are welcome, but a person who speaks the language must check them.
    Say so in the description, e.g. *"Translated with Claude, reviewed by Sita"*. Then send it as in way 1, step 4.
 
@@ -37,7 +39,9 @@ pack is usually better than starting a second one. Start a new pack when you wan
    `languages/<code>/<id>.json`, e.g. `languages/ne/ne.json`.
 2. Change the header (see [The file](#the-file)), translate the texts and delete the `notes` block.
    You can leave out keys you don't translate.
-3. Check it: `python3 tools/build_index.py --check languages/ne/ne.json`
+3. Add `sources` and check it: `python3 tools/build_index.py --add-sources languages/ne/ne.json`.
+   This writes a hash for every text you translated (see [`sources`](README.md#sources)), then runs the check.
+   To check again later: `python3 tools/build_index.py --check languages/ne/ne.json`
 4. Open a pull request. The same check runs on it. A translation pull request may only change files in
    `languages/` (`index.json` and the README table are rebuilt after the merge); ask in an issue for anything else.
 
@@ -63,10 +67,11 @@ pack is usually better than starting a second one. Start a new pack when you wan
   "app_version": "2.0.5",
   "strings": {
     "common.cancel": "रद्द गर्नुहोस्",
-    "files.list.count": { "one": "{count} फाइल", "other": "{count} फाइलहरू" }
+    "agent.claudeChatBackend.countQueuedMessagesNotSent": { "one": "{count} लाइनमा रहेको सन्देश पठाइएन", "other": "{count} लाइनमा रहेका सन्देशहरू पठाइएनन्" }
   },
   "sources": {
-    "common.cancel": "77f8c1d"
+    "common.cancel": "77df1a9a",
+    "agent.claudeChatBackend.countQueuedMessagesNotSent": "58b4f297"
   }
 }
 ```
@@ -85,7 +90,10 @@ pack is usually better than starting a second one. Start a new pack when you wan
 | `based_on` | Optional: the id of the pack this one started from. The app fills it in when you duplicate a downloaded language. |
 | `app_version` | The app version the texts were translated for. The app fills it in. |
 | `strings` | `key → text`. Keys you leave out show in English. |
-| `sources` | Required: `key → hash` of the English each text was translated from, one for every text in `strings`. The app writes it; keep it as it is. It's how outdated texts are found when the English changes. A pack without it fails the check. |
+| `sources` | Required: `key → hash` of the English each text was translated from, one for every text in `strings`. The app writes it; keep it as it is. For a file made by hand, `python3 tools/build_index.py --add-sources <file>` writes it. It's how outdated texts are found when the English changes. A pack without it fails the check. |
+
+Every rule the check applies (required fields, lengths, plural forms, placeholders, how `sources` is made) is in
+[The file format](README.md#the-file-format).
 
 Your editor can check the file as you type: [`schema/antigem-language.schema.json`](schema/antigem-language.schema.json).
 
