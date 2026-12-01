@@ -241,10 +241,10 @@
       "outdated": 0,
       "total": 9286,
       "path": "languages/vi/vi.json",
-      "commit": "765cb2f48835d7d682ca6f88429862a2a57c2935",
+      "commit": "3af130b5a37547354593a11b314056f1537de8a2",
       "updated": "2026-12-01",
-      "size": 1427911,
-      "sha256": "369541dde6c94d59e0feb7350dd6b77008bba4961cd017f02dcf3291b6db5a81"
+      "size": 1425459,
+      "sha256": "1c25ce331dc1c3b1d4ce6b27cb6a5901d2943b221f4f6e0f3975b3d171ec7bb9"
     }
   ]
 }
