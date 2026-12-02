@@ -263,6 +263,16 @@ def check_pack(path, english, rep):
             rep.error('%d "sources" hashes are not a hash the app writes (1 to 8 hex digits), e.g. %s'
                       % (len(bad_hash), ', '.join(bad_hash[:5])))
 
+    def doesnt_fit(key, stale, msg):
+        # The app's English changes: a placeholder goes, plural forms come. A text translated from the old English
+        # may then not fit the new one. That's nobody's mistake, and the app already shows English for such a text
+        # (LanguageManager.buildTable), so it's only a warning: it must never stop the whole pack.
+        if stale:
+            rep.warn('%s: %s. The English changed after it was translated, so the app shows English here until '
+                     'it is translated again' % (key, msg))
+        else:
+            rep.error('%s: %s' % (key, msg))
+
     translated = outdated = 0
     unknown = []
     for key, v in strings.items():
@@ -270,9 +280,11 @@ def check_pack(path, english, rep):
         if en is None:
             unknown.append(key)
             continue
+        src = sources.get(key)
+        stale = bool(src) and src != text_hash(en)
         if isinstance(en, dict):
             if not isinstance(v, dict):
-                rep.error('%s: English has plural forms here, give {"one": …, "other": …}' % key)
+                doesnt_fit(key, stale, 'English has plural forms here, give {"one": …, "other": …}')
                 continue
             bad = [f for f in v if f not in PLURAL_FORMS]
             if bad:
@@ -285,8 +297,11 @@ def check_pack(path, english, rep):
                 rep.error('%s: every plural form must be a text' % key)
                 continue
         else:
+            if isinstance(v, dict):
+                doesnt_fit(key, stale, 'English is a plain text here, not plural forms')
+                continue
             if not isinstance(v, str):
-                rep.error('%s: English is a plain text here, not %s' % (key, 'plural forms' if isinstance(v, dict) else type(v).__name__))
+                rep.error('%s: English is a plain text here, not %s' % (key, type(v).__name__))
                 continue
             if not v:
                 rep.warn('%s: empty text (leave the key out to show English)' % key)
@@ -294,8 +309,8 @@ def check_pack(path, english, rep):
         extra = placeholders(v) - placeholders(en)
         if extra:
             have = placeholders(en)
-            rep.error('%s: {%s} is not in the English text%s' % (
-                key, '} {'.join(sorted(extra)), (' (English has {%s})' % '} {'.join(sorted(have))) if have else ' (English has none)'))
+            doesnt_fit(key, stale, '{%s} is not in the English text%s' % (
+                '} {'.join(sorted(extra)), (' (English has {%s})' % '} {'.join(sorted(have))) if have else ' (English has none)'))
             continue
         missing = placeholders(en) - placeholders(v) - ({'count'} if isinstance(en, dict) else set())
         if missing:
@@ -305,8 +320,7 @@ def check_pack(path, english, rep):
             rep.error('%s: has control characters' % key)
             continue
         translated += 1
-        src = sources.get(key)
-        if src and src != text_hash(en):
+        if stale:
             outdated += 1
     if unknown:
         rep.warn('%d keys are not in today\'s English (from another app version?), e.g. %s' % (len(unknown), ', '.join(unknown[:5])))
@@ -385,6 +399,34 @@ def record_creators(packs):
     return write_if_changed(OWNERS, json.dumps(doc, ensure_ascii=False, indent=2) + '\n')
 
 
+def keep_published(failed_paths, packs):
+    """A pack that is in index.json and now has errors keeps its entry there, so one bad change (or a change to the
+    app's English) never takes a language away from people. The app downloads a pack from the commit its entry
+    names (LanguageRepo), and that file still matches the entry's sha256. Only deleting the file removes a pack.
+    Adds those entries to [packs]; returns their paths."""
+    try:
+        with open(INDEX, encoding='utf-8') as f:
+            previous = {p['path']: p for p in json.load(f, object_pairs_hook=OrderedDict).get('languages', [])
+                        if isinstance(p, dict) and p.get('path') and p.get('id') and p.get('commit')}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return []
+    ids = {p['id'] for p in packs}
+    kept = []
+    for rel in failed_paths:
+        old = previous.get(rel)
+        if old is None or old['id'] in ids:
+            continue
+        packs.append(old)
+        ids.add(old['id'])
+        kept.append(rel)
+        msg = 'has errors, so index.json keeps its last good version (commit %s) until they are fixed' % old['commit'][:7]
+        if os.environ.get('GITHUB_ACTIONS') == 'true':
+            print('::warning file=%s::%s' % (rel, msg))
+        else:
+            print('%s: warning: %s' % (rel, msg))
+    return kept
+
+
 def write_if_changed(path, text):
     old = open(path, encoding='utf-8').read() if os.path.exists(path) else None
     if old != text:
@@ -443,7 +485,7 @@ def main(argv):
     files.sort(key=lambda f: (git('log', '-1', '--format=%H', '--', os.path.relpath(f, ROOT)) == '', f))
     english = load_english()
 
-    packs, failed, seen, seen_variant = [], 0, {}, {}
+    packs, failed, failed_paths, seen, seen_variant = [], 0, [], {}, {}
     for path in files:
         rep = Report(path)
         entry = check_pack(path, english, rep)
@@ -463,6 +505,7 @@ def main(argv):
         rep.print()
         if rep.errors or entry is None:
             failed += 1
+            failed_paths.append(os.path.relpath(path, ROOT).replace(os.sep, '/'))
         else:
             packs.append(entry)
         status = 'FAILED' if (rep.errors or entry is None) else 'ok'
@@ -472,17 +515,20 @@ def main(argv):
         else:
             print('%-40s %s' % (os.path.relpath(path, ROOT), status))
 
+    kept = [] if check_only else keep_published(failed_paths, packs)
     packs.sort(key=lambda p: (p['name'].lower(), p['variant'].lower(), p['id']))
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
         with open(summary, 'a', encoding='utf-8') as f:
-            f.write('### Language packs\n\n%d checked, %d with errors\n\n%s\n' % (len(files), failed, readme_table(packs)))
+            f.write('### Language packs\n\n%d checked, %d with errors%s\n\n%s\n' % (
+                len(files), failed, (' (%d kept at their last good version)' % len(kept)) if kept else '', readme_table(packs)))
 
     if check_only:
         print('%d packs checked, %d with errors' % (len(files), failed))
         return 1 if failed else 0
 
-    # publishing skips packs with errors (the pull request check stops them before they get here)
+    # publishing skips new packs with errors (the pull request check stops them before they get here); a published
+    # pack with errors stays at its last good version (keep_published)
     index = OrderedDict([
         ('format', 'antigem-language-index'),
         ('format_version', 1),
@@ -499,8 +545,10 @@ def main(argv):
             text = text[:a + len(README_START)] + '\n' + readme_table(packs) + '\n' + text[b:]
             changed = write_if_changed(README, text) or changed
     print('index.json: %d languages%s' % (len(packs), ' (updated)' if changed else ''))
-    if failed:
-        print('%d packs with errors were left out of the index' % failed)
+    if failed - len(kept):
+        print('%d packs with errors were left out of the index' % (failed - len(kept)))
+    if kept:
+        print('%d packs with errors kept their last good version: %s' % (len(kept), ', '.join(kept)))
     return 0
 
 
