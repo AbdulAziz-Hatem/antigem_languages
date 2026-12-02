@@ -19,6 +19,10 @@
       "name": "huyzxr",
       "github": "huyzxr",
       "role": "Translation"
+    },
+    {
+      "name": "thtuan612",
+      "github": "thtuan612"
     }
   ],
   "based_on": "",
@@ -5866,7 +5870,7 @@
     "settings.dialog.controlsTerminalCommandExecutionAndFile": "Kiểm soát việc thực thi lệnh terminal và truy cập tệp bên ngoài thư mục làm việc.",
     "settings.dialog.defaultMode": "🛡️ Chế độ mặc định",
     "settings.dialog.terminalCommandsRequireConfirmationFiles": "Lệnh terminal cần xác nhận. Tệp ngoài workspace cần xác nhận.",
-    "settings.dialog.fullMachineMode": "💻 Chế độ toàn máy",
+    "settings.dialog.fullMachineMode": "💻 Chế độ toàn hệ thống",
     "settings.dialog.terminalCommandsRequireConfirmationFull": "Lệnh terminal cần xác nhận. Toàn quyền đọc/ghi đối với mọi tệp trên thiết bị.",
     "settings.dialog.openFiles": "Mở quyền tệp",
     "settings.dialog.turboMode": "⚡ Chế độ Turbo",
@@ -9385,7 +9389,7 @@
     },
     "chat.trajectoryEngine.fallbackSummaryTheModelsSummaryFailed": "tóm tắt dự phòng (mô hình không tự tóm tắt được)",
     "models.modelSelectorBottom.thinkingLevelsLevels": "Mức suy luận: {levels}",
-    "chat.agyChatControls.fullMachine": "Toàn máy",
+    "chat.agyChatControls.fullMachine": "Toàn hệ thống ",
     "chat.agyChatControls.turbo": "Turbo",
     "chat.agyChatControls.thinkingLevel": "Suy luận · {level}",
     "chat.agyChatControls.contextPercent": "Ngữ cảnh {percent}%",
