@@ -11645,7 +11645,7 @@
     },
     "settings.dialog.aiMembersAndTeamsNotificationsQuiet": "أعضاء الذكاء الاصطناعي والفِرَق: الإشعارات، ساعات الهدوء، الميزانية، التطور، المحادثات المتجددة",
     "teams.settings.openTheTeamsPage": "فتح صفحة الفِرَق",
-    "teams.settings.addMembersAndTeamsSeeTheir": "أضف أعضاءً وفِرَقاً، واطّلع على محادثاتهم ومهامهم ومهامهم الروتينية. وتوجد هذه الصفحة أيضاً في مبدّل الصفحات (زر الشبكة)."
+    "teams.settings.addMembersAndTeamsSeeTheir": "أضف أعضاءً وفِرَقاً، واطّلع على محادثاتهم ومهامهم وأعمالهم الروتينية. وتوجد هذه الصفحة أيضاً في مبدّل الصفحات (زر الشبكة)."
   },
   "sources": {
     "common.ok": "9dc",
