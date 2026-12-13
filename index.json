@@ -235,15 +235,15 @@
         }
       ],
       "based_on": "",
-      "app_version": "2.0.7",
-      "translated": 10980,
+      "app_version": "2.0.9-beta.4",
+      "translated": 11267,
       "outdated": 0,
       "total": 11267,
       "path": "languages/es/es.json",
-      "commit": "106c5a7eef0ccb12ffb87448fd307f0f77464fcc",
-      "updated": "2026-12-07",
-      "size": 1602040,
-      "sha256": "f764710b2d4b5d3ec5666d8cc20f14cb8f0d8751ffa8e55135689de829ebe205"
+      "commit": "52709dedc5cbfac7bd7bc06b47a13263b9808878",
+      "updated": "2026-12-13",
+      "size": 1643692,
+      "sha256": "eb8527f1cb8cb943199888b55ff24a9f40e8c0b94e6dc542d2a2e0435f662294"
     },
     {
       "id": "turkish",

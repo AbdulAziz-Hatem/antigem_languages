@@ -29,7 +29,7 @@ tap the language to show the app in it.
 | Pirate English (TEST) · Test only, not for use | Pirate Speak | 42% | [AntiGem](https://github.com/Santoshkurmi) | [en-pirate-test](languages/en/en-pirate-test.json) |
 | Polish | Polski | 97% | AntiGem AI, BM, [ShadowUSM](https://github.com/ShadowUSM) | [pl](languages/pl/pl.json) |
 | Russian | Русский | 63% | [kuprizzz](https://github.com/Selyrith) | [ru](languages/ru/ru.json) |
-| Spanish | Español | 97% | [Haggy Tlahuisca](https://github.com/HaggiTlahuisca) | [es](languages/es/es.json) |
+| Spanish | Español | 100% | [Haggy Tlahuisca](https://github.com/HaggiTlahuisca) | [es](languages/es/es.json) |
 | Turkish | Türkçe | 97% | [muazzezwq](https://github.com/muazzezwq) | [turkish](languages/tr/turkish.json) |
 | Vietnamese | Tiếng Việt | 98% | AntiGem AI, [anhthao121](https://github.com/anhthao121), [huyzxr](https://github.com/huyzxr), [thtuan612](https://github.com/thtuan612) | [vi](languages/vi/vi.json) |
 <!-- languages:end -->
