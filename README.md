@@ -21,15 +21,15 @@ tap the language to show the app in it.
 <!-- languages:start -->
 | Language | | Translated | By | File |
 |---|---|---|---|---|
-| Arabic | العربية | 99% | [AbdulAziz-Hatem](https://github.com/AbdulAziz-Hatem) | [ar](languages/ar/ar.json) |
-| Bengali | বাংলা | 100% | [MD Tamim Hasan Akando](https://github.com/mthtamim) | [bn](languages/bn/bn.json) |
-| Chinese (Simplified) | 简体中文 | 100% | [Zmin](https://github.com/Zmin2003) | [zh-hans](languages/zh-Hans/zh-hans.json) |
+| Arabic | العربية | 98% | [AbdulAziz-Hatem](https://github.com/AbdulAziz-Hatem) | [ar](languages/ar/ar.json) |
+| Bengali | বাংলা | 99% | [MD Tamim Hasan Akando](https://github.com/mthtamim) | [bn](languages/bn/bn.json) |
+| Chinese (Simplified) | 简体中文 | 99% | [Zmin](https://github.com/Zmin2003) | [zh-hans](languages/zh-Hans/zh-hans.json) |
 | Hindi | हिन्दी | 81% | AntiGem AI | [hi](languages/hi/hi.json) |
 | Nepali | नेपाली | 81% | AntiGem AI | [ne](languages/ne/ne.json) |
 | Pirate English (TEST) · Test only, not for use | Pirate Speak | 42% | [AntiGem](https://github.com/Santoshkurmi) | [en-pirate-test](languages/en/en-pirate-test.json) |
 | Polish | Polski | 97% | AntiGem AI, BM, [ShadowUSM](https://github.com/ShadowUSM) | [pl](languages/pl/pl.json) |
 | Russian | Русский | 63% | [kuprizzz](https://github.com/Selyrith) | [ru](languages/ru/ru.json) |
-| Spanish | Español | 100% | [Haggy Tlahuisca](https://github.com/HaggiTlahuisca) | [es](languages/es/es.json) |
+| Spanish | Español | 99% | [Haggy Tlahuisca](https://github.com/HaggiTlahuisca) | [es](languages/es/es.json) |
 | Turkish | Türkçe | 97% | [muazzezwq](https://github.com/muazzezwq) | [turkish](languages/tr/turkish.json) |
 | Vietnamese | Tiếng Việt | 98% | AntiGem AI, [anhthao121](https://github.com/anhthao121), [huyzxr](https://github.com/huyzxr), [thtuan612](https://github.com/thtuan612) | [vi](languages/vi/vi.json) |
 <!-- languages:end -->
