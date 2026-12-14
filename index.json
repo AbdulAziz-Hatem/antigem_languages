@@ -86,6 +86,37 @@
       "sha256": "0427c0558109ce9745c425d3590538a92a3efdb8d397058b74748b2bde847ff1"
     },
     {
+      "id": "de",
+      "code": "de",
+      "name": "German",
+      "native_name": "Deutsch",
+      "variant": "",
+      "rtl": false,
+      "description": "Deutsches Sprachpaket für AntiGem. Generiert aus en.json; fehlende Übersetzungen sind noch auf Englisch und müssen ergänzt werden.",
+      "authors": [
+        {
+          "name": "Viktor Olenberg",
+          "github": "Vitjao777",
+          "role": "Translation"
+        },
+        {
+          "name": "GitHub Copilot",
+          "github": "copilot",
+          "role": "AI"
+        }
+      ],
+      "based_on": "",
+      "app_version": "2.0.5",
+      "translated": 11303,
+      "outdated": 0,
+      "total": 11303,
+      "path": "languages/de/de.json",
+      "commit": "9faf6a90520739c8559106c62ef9018515df293c",
+      "updated": "2026-12-14",
+      "size": 1554720,
+      "sha256": "49b9248a828c929b975a71f1473b4260f9f165484f0abc9bc469a8f42fbdb761"
+    },
+    {
       "id": "hi",
       "code": "hi",
       "name": "Hindi",
