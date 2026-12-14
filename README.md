@@ -25,6 +25,7 @@ tap the language to show the app in it.
 | Bengali | বাংলা | 100% | [MD Tamim Hasan Akando](https://github.com/mthtamim) | [bn](languages/bn/bn.json) |
 | Chinese (Simplified) | 简体中文 | 99% | [Zmin](https://github.com/Zmin2003) | [zh-hans](languages/zh-Hans/zh-hans.json) |
 | Hindi | हिन्दी | 81% | AntiGem AI | [hi](languages/hi/hi.json) |
+| Indonesian | Bahasa Indonesia | 99% | [Neryou](https://github.com/Noirero) | [id](languages/id/id.json) |
 | Nepali | नेपाली | 81% | AntiGem AI | [ne](languages/ne/ne.json) |
 | Pirate English (TEST) · Test only, not for use | Pirate Speak | 42% | [AntiGem](https://github.com/Santoshkurmi) | [en-pirate-test](languages/en/en-pirate-test.json) |
 | Polish | Polski | 97% | AntiGem AI, BM, [ShadowUSM](https://github.com/ShadowUSM) | [pl](languages/pl/pl.json) |
