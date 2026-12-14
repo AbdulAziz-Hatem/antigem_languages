@@ -9,8 +9,8 @@
   "description": "Deutsches Sprachpaket für AntiGem. Generiert aus en.json; fehlende Übersetzungen sind noch auf Englisch und müssen ergänzt werden.",
   "authors": [
     {
-      "name": "DEIN VORNAME NACHNAME",
-      "github": "DEIN-GITHUB-USERNAME",
+      "name": "Viktor Olenberg",
+      "github": "Vitjao777",
       "role": "Translation"
     },
     {
