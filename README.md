@@ -26,7 +26,7 @@ tap the language to show the app in it.
 | Chinese (Simplified) | 简体中文 | 99% | [Zmin](https://github.com/Zmin2003) | [zh-hans](languages/zh-Hans/zh-hans.json) |
 | German | Deutsch | 99% | [Viktor Olenberg](https://github.com/Vitjao777), [GitHub Copilot](https://github.com/copilot) | [de](languages/de/de.json) |
 | Hindi | हिन्दी | 81% | AntiGem AI | [hi](languages/hi/hi.json) |
-| Indonesian | Bahasa Indonesia | 99% | [Neryou](https://github.com/Noirero) | [id](languages/id/id.json) |
+| Indonesian | Bahasa Indonesia | 100% | [Neryou](https://github.com/Noirero) | [id](languages/id/id.json) |
 | Nepali | नेपाली | 81% | AntiGem AI | [ne](languages/ne/ne.json) |
 | Pirate English (TEST) · Test only, not for use | Pirate Speak | 42% | [AntiGem](https://github.com/Santoshkurmi) | [en-pirate-test](languages/en/en-pirate-test.json) |
 | Polish | Polski | 96% | AntiGem AI, BM, [ShadowUSM](https://github.com/ShadowUSM) | [pl](languages/pl/pl.json) |
